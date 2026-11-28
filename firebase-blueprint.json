@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player profile and lifetime quiz statistics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "username": { "type": "string", "description": "Unique display name chosen during onboarding." },
+        "avatarId": { "type": "string", "description": "Selected avatar character identifier." },
+        "totalScore": { "type": "integer", "description": "Cumulative quiz points earned." },
+        "gamesPlayed": { "type": "integer", "description": "Total completed matches." },
+        "gamesWon": { "type": "integer", "description": "Total matches won." },
+        "bestStreak": { "type": "integer", "description": "Highest consecutive correct answers." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of profile creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
+      },
+      "required": ["userId", "username", "avatarId", "totalScore", "gamesPlayed", "gamesWon", "bestStreak", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification item for a specific user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Recipient user UID." },
+        "title": { "type": "string", "description": "Notification title." },
+        "message": { "type": "string", "description": "Notification body text." },
+        "type": { "type": "string", "enum": ["room_invite", "lifeline", "match_result", "system"] },
+        "roomCode": { "type": "string", "description": "Optional 6-digit room code." },
+        "read": { "type": "boolean", "description": "Whether the notification was read." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of creation." }
+      },
+      "required": ["userId", "title", "message", "type", "roomCode", "read", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII player ranking entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarId": { "type": "string" },
+        "totalScore": { "type": "integer" },
+        "gamesPlayed": { "type": "integer" },
+        "gamesWon": { "type": "integer" },
+        "lastTopic": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "avatarId", "totalScore", "gamesPlayed", "gamesWon", "lastTopic", "updatedAt"]
+    },
+    "QuizRoom": {
+      "title": "QuizRoom",
+      "description": "Real-time multiplayer quiz room keyed by 6-digit room code.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "description": "6-digit room code." },
+        "hostId": { "type": "string", "description": "Host Firebase UID." },
+        "hostName": { "type": "string", "description": "Host display name." },
+        "status": { "type": "string", "enum": ["lobby", "playing", "sudden_death", "finished"] },
+        "topics": { "type": "array", "description": "Active topic labels." },
+        "pdfFileName": { "type": "string", "description": "Uploaded PDF filename if any." },
+        "questionCount": { "type": "integer", "description": "Number of questions (10-50, or 1-5 in sudden death)." },
+        "currentQuestionIndex": { "type": "integer", "description": "Zero-based active question index." },
+        "suddenDeathMode": { "type": "boolean", "description": "True during sudden death tie-breaker." },
+        "playerIds": { "type": "array", "description": "Joined player UIDs (max 10)." },
+        "players": { "type": "object", "description": "Map of userId to PlayerState." },
+        "questions": { "type": "array", "description": "Quiz questions list." },
+        "backupQuestions": { "type": "array", "description": "Backup questions for Change Question lifeline." },
+        "questionStartedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "hostId", "hostName", "status", "topics", "pdfFileName", "questionCount", "currentQuestionIndex", "suddenDeathMode", "playerIds", "players", "questions", "backupQuestions", "questionStartedAt", "createdAt", "updatedAt"]
+    },
+    "LifelineEvent": {
+      "title": "LifelineEvent",
+      "description": "Real-time lifeline activation broadcast to all room members.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "lifelineType": { "type": "string", "enum": ["OPTION_SHUFFLE", "CHANGE_QUESTION"] },
+        "questionIndex": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "lifelineType", "questionIndex", "memberUids", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and lifetime quiz stats."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User-scoped notifications."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public leaderboard rankings without PII."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/QuizRoom" },
+      "description": "Multiplayer quiz rooms keyed by 6-digit roomCode."
+    },
+    "/rooms/{roomId}/lifelines/{eventId}": {
+      "schema": { "$ref": "#/entities/LifelineEvent" },
+      "description": "Real-time lifeline broadcast events scoped to room members."
+    }
+  }
+}

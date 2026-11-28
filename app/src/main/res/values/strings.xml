@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Quiz AI</string>
+    <string name="subtitle_multiplayer_arena">Real-Time Multiplayer Battles</string>
+    <string name="action_continue_google">Continue with Google</string>
+    <string name="action_create_room">Create Room</string>
+    <string name="action_join_room">Join Room</string>
+    <string name="action_scan_qr">Scan QR Code</string>
+    <string name="action_sudden_death">Sudden Death Rematch</string>
+    <string name="action_back_to_lobby">Back to Lobby</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Quiz AI",
+  "description": "Real-time multiplayer AI quiz app with PDF question generation, QR room codes, live lifelines, and AI answer review.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

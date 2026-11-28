@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Bold rounded quiz card / shield inside 66dp safe zone (coords 24..84) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,27 L72,27 C77,27 81,31 81,36 L81,66 C81,71 77,75 72,75 L58,75 L48,83 L48,75 L36,75 C31,75 27,71 27,66 L27,36 C27,31 31,27 36,27 Z" />
+    <!-- Bold lightning / AI quiz spark inside the bubble -->
+    <path
+        android:fillColor="#4C3EC7"
+        android:pathData="M57,36 L43,53 L53,53 L50,66 L65,48 L55,48 Z" />
+    <!-- Accent spark dot -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M71,36 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+</vector>
